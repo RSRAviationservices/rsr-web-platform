@@ -1,4 +1,6 @@
 import { Category, Product } from "@/app/types/category";
+import { textValue } from "@/app/lib/productFields";
+import { isOfficialDistributorBrand } from "@/app/lib/seo";
 
 interface ProductHeaderProps {
   product: Product;
@@ -6,9 +8,19 @@ interface ProductHeaderProps {
 }
 
 export function ProductHeader({ product, category }: ProductHeaderProps) {
+  const manufacturer = textValue(product.brand);
+
   return (
     <div>
-      <p className="font-semibold text-primary">{product.brand}</p>
+      {manufacturer && (
+        <p className="text-sm text-zinc-600">
+          Manufacturer (OEM): {manufacturer}
+          {/* Distributor status is only claimed for brands on the official list. */}
+          {isOfficialDistributorBrand(manufacturer) && (
+            <span className="text-zinc-500"> · Official Distributor</span>
+          )}
+        </p>
+      )}
       <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
         {product.name}
       </h1>

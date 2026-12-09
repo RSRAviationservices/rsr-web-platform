@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const revalidate = 60; // Revalidate every 60 seconds (ISR)
 
 export const metadata: Metadata = {
-  title: "Insights - RSR Aviation",
+  title: "Insights",
   description: "Aviation industry trends, product updates, and RSR company news.",
 };
 

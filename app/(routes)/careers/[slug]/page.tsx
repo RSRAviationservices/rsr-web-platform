@@ -40,13 +40,12 @@ export async function generateMetadata({
     const career = await careerService.getCareerBySlug(params.slug);
 
     return {
-      title: career.metaTitle || `${career.title} - Careers | RSR Aviation`,
+      title: career.metaTitle ? { absolute: career.metaTitle } : career.title,
       description:
         career.metaDescription ||
         career.intro ||
         `Apply for ${career.title} position at RSR Aviation. ${career.department} department in ${career.location}.`,
       openGraph: {
-        title: career.metaTitle || career.title,
         description:
           career.metaDescription || career.intro || career.description.content,
         type: "website",
@@ -54,7 +53,7 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: "Career Details - RSR Aviation",
+      title: "Career Details",
       description: "View career details at RSR Aviation",
     };
   }

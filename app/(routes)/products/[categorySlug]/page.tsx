@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Breadcrumbs from "../components/Breadcrumbs";
 import {
   getProductsByCategory,
@@ -19,6 +20,21 @@ export async function generateStaticParams() {
 
 interface CategoryPageProps {
   params: Promise<{ categorySlug: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: CategoryPageProps): Promise<Metadata> {
+  const { categorySlug } = await params;
+  const category = await getCategoryBySlug(categorySlug);
+  if (!category) {
+    return { title: "Category Not Found" };
+  }
+  // Title comes out as "{Category Name} | RSR Aviation" via the root template.
+  return {
+    title: category.name,
+    description: category.seoDescription || category.description || undefined,
+  };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {

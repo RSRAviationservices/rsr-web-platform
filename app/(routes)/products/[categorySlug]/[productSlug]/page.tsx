@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getAllProductPaths,
@@ -11,6 +12,8 @@ import { ProductHeader } from "./components/ProductHeader";
 import { SpecificationsTable } from "./components/SpecificationsTable";
 import { DetailsAndCompliance } from "./components/DetailsAndCompliance";
 import { QuoteSection } from "./components/QuoteSection";
+import { productMetaDescription } from "@/app/lib/seo";
+import { textValue } from "@/app/lib/productFields";
 
 export const dynamicParams = true;
 
@@ -27,13 +30,28 @@ export async function generateStaticParams() {
 }
 
 interface ProductDetailsPageProps {
-  params: { categorySlug: string; productSlug: string };
+  params: Promise<{ categorySlug: string; productSlug: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: ProductDetailsPageProps): Promise<Metadata> {
+  const { productSlug } = await params;
+  const product = await getProductBySlug(productSlug);
+  if (!product) {
+    return { title: "Product Not Found" };
+  }
+  // Title comes out as "{Product Name} | RSR Aviation" via the root template.
+  return {
+    title: product.name,
+    description: productMetaDescription(product.name, textValue(product.brand)),
+  };
 }
 
 export default async function ProductDetailsPage({
   params,
 }: ProductDetailsPageProps) {
-  const { categorySlug, productSlug } = params;
+  const { categorySlug, productSlug } = await params;
 
   const [product, category] = await Promise.all([
     getProductBySlug(productSlug),
@@ -66,7 +84,7 @@ export default async function ProductDetailsPage({
           </div>
           <div className="flex flex-col gap-y-10">
             <ProductHeader product={product} category={category} />
-            <SpecificationsTable specifications={product.specifications} />
+            <SpecificationsTable product={product} />
             <DetailsAndCompliance product={product} />
             <QuoteSection product={product} />
             <div>
