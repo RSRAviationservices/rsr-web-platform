@@ -41,13 +41,12 @@ export async function generateMetadata({
     const insight = await insightsService.getInsightBySlug(params.slug);
 
     return {
-      title: insight.metaTitle || `${insight.title} - Insights | RSR Aviation`,
+      title: insight.metaTitle ? { absolute: insight.metaTitle } : insight.title,
       description:
         insight.metaDescription ||
         insight.excerpt ||
         `Read ${insight.title} on RSR Aviation Insights.`,
       openGraph: {
-        title: insight.metaTitle || insight.title,
         description: insight.metaDescription || insight.excerpt,
         images: [insight.ogImage || insight.coverImage],
         type: "article",
@@ -57,14 +56,13 @@ export async function generateMetadata({
       },
       twitter: {
         card: "summary_large_image",
-        title: insight.metaTitle || insight.title,
         description: insight.metaDescription || insight.excerpt,
         images: [insight.ogImage || insight.coverImage],
       },
     };
   } catch {
     return {
-      title: "Insight Not Found - RSR Aviation",
+      title: "Insight Not Found",
       description: "The insight you're looking for could not be found.",
     };
   }

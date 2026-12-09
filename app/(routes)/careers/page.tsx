@@ -6,6 +6,13 @@ import { careerService } from "@/app/api/career/careerService";
 // Import Career and CareerDepartment
 import type { Career } from "@/app/api/career/types";
 import { CareerDepartment } from "@/app/api/career/types";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Careers",
+  description:
+    "Explore open positions and build your career at RSR Aviation Services.",
+};
 
 interface CareersPageProps {
   searchParams: {

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 // Helper components for consistent styling
 const H1 = ({ children }: { children: React.ReactNode }) => (
@@ -25,6 +26,12 @@ const UL = ({ children }: { children: React.ReactNode }) => (
     {children}
   </ul>
 );
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description:
+    "The terms and conditions for using the RSR Aviation Services website.",
+};
 
 export default function TermsOfServicePage() {
   return (

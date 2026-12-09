@@ -6,36 +6,27 @@ import { Providers } from "./providers";
 import { Toaster } from "./components/ui/sonner";
 import AnalyticsTracker from "./components/common/AnalyticsTracker";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { SITE_NAME, SITE_SHORT_NAME, SITE_URL } from "./lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
-const SITE_NAME = "RSR Aviation Services Pvt Ltd";
-const SITE_URL = "https://www.rsraviation.com";
-
+// Each page sets its own title and description. Open Graph and Twitter titles
+// are left unset here so Next.js copies them from the resolved page title.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} - Official Distributor`,
-    template: `%s | ${SITE_NAME}`,
+    default: SITE_SHORT_NAME,
+    template: `%s | ${SITE_SHORT_NAME}`,
   },
   applicationName: SITE_NAME,
-  description:
-    "Powering global aerospace excellence with world-class consumables. Trusted by Boeing, Airbus, and defense contractors worldwide.",
   openGraph: {
     type: "website",
-    url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} - Official Distributor`,
-    description:
-      "Powering global aerospace excellence with world-class consumables. Trusted by Boeing, Airbus, and defense contractors worldwide.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} - Official Distributor`,
-    description:
-      "Powering global aerospace excellence with world-class consumables. Trusted by Boeing, Airbus, and defense contractors worldwide.",
   },
   verification: {
     google: "4kvmsaTVt8ylx7VRWQ0qxAY19TXNwMyv0QV8j4l0X-0",

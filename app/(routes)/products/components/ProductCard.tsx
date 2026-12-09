@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Product } from "@/app/types/category";
 import Link from "next/link";
+import { isYes, textValue } from "@/app/lib/productFields";
 import ProductQuoteCTA from "../[categorySlug]/[productSlug]/components/ProductQuoteCTA";
 
 interface ProductCardProps {
@@ -36,28 +37,32 @@ export default function ProductCard({ product }: ProductCardProps) {
           )}
         </div>
         <div className="mt-4 flex flex-grow flex-col">
-          <p className="text-xs font-semibold text-primary/90">{product.brand}</p>
+          {textValue(product.brand) && (
+            <p className="text-xs text-zinc-500">
+              Manufacturer (OEM): {textValue(product.brand)}
+            </p>
+          )}
           <h3 className="text-base font-bold text-zinc-900">{product.name}</h3>
           <p className="text-sm text-zinc-500">{product.partNumber}</p>
 
           {/* Render badges from the new data structure */}
           <div className="mt-3 flex flex-grow flex-wrap items-end gap-2">
-            {product.storage.temperatureControlled && (
+            {isYes(product.storage?.temperatureControlled) && (
               <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
                 Temp-Controlled
               </span>
             )}
-            {product.storage.hazmat && (
+            {isYes(product.storage?.hazmat) && (
               <span className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-800">
                 Hazmat
               </span>
             )}
-            {product.compliance.hasCoC && (
+            {isYes(product.compliance?.hasCoC) && (
               <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800">
                 CoC
               </span>
             )}
-            {product.compliance.militarySpec && (
+            {textValue(product.compliance?.militarySpec) && (
               <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800">
                 MIL-SPEC
               </span>

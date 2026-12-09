@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 // Helper component for consistent styling
 const H1 = ({ children }: { children: React.ReactNode }) => (
@@ -25,6 +26,12 @@ const UL = ({ children }: { children: React.ReactNode }) => (
     {children}
   </ul>
 );
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How RSR Aviation Services collects, uses and protects your personal information.",
+};
 
 export default function PrivacyPolicyPage() {
   return (
