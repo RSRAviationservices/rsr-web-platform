@@ -5,6 +5,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Toaster } from "./components/ui/sonner";
 import AnalyticsTracker from "./components/common/AnalyticsTracker";
+import Snowfall from "./components/common/Snowfall";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SITE_NAME, SITE_SHORT_NAME, SITE_URL } from "./lib/seo";
 
@@ -69,6 +70,7 @@ export default function RootLayout({
         />
         <Providers>
           <AnalyticsTracker />
+          <Snowfall />
           {children}
         </Providers>
         <Toaster richColors/>
