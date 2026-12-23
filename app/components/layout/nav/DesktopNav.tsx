@@ -4,6 +4,7 @@ import { ShoppingCart } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import UserProfile from "./UserProfile";
 import Logo from "../../ui/logo";
+import DecemberImage from "@/app/components/common/DecemberImage";
 
 interface NavLink {
   href: string;
@@ -25,10 +26,16 @@ export default function DesktopNav({
 }: DesktopNavProps) {
   return (
     <div className="hidden w-full md:flex md:items-center justify-between md:gap-x-8">
-      <div className="flex-shrink-0">
+      <div className="flex flex-shrink-0 items-center gap-x-3">
         <Link href="/" className="flex items-center space-x-2 group">
           <Logo />
         </Link>
+        <DecemberImage
+          src="/images/santa-sleigh.png"
+          width={440}
+          height={144}
+          className="hidden h-10 xl:block"
+        />
       </div>
       <div className="flex items-baseline space-x-4">
         {links.map((link) => {
@@ -55,6 +62,20 @@ export default function DesktopNav({
       </div>
 
       <div className="flex items-center space-x-2">
+        <div className="hidden items-center gap-x-1 min-[1400px]:flex">
+          <DecemberImage
+            src="/images/christmas-garland.png"
+            width={645}
+            height={144}
+            className="h-10"
+          />
+          <DecemberImage
+            src="/images/christmas-tree.png"
+            width={142}
+            height={192}
+            className="h-12"
+          />
+        </div>
         <button
           onClick={onCartClick}
           className="relative rounded-full p-2 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900"

@@ -6,6 +6,7 @@ import { Menu, ShoppingCart, X, User, LogOut } from "lucide-react"; // Import ne
 import { Button } from "@/app/components/ui/button";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import Logo from "@/app/components/ui/logo";
+import DecemberImage from "@/app/components/common/DecemberImage";
 import { useLogout } from "@/app/api/auth/authHooks"; // Import the logout hook
 
 interface NavLink {
@@ -60,7 +61,7 @@ export default function MobileNav({
   return (
     <div className="md:hidden flex w-full items-center justify-between">
       {/* --- Header Bar (No changes here) --- */}
-      <div className="flex-shrink-0">
+      <div className="flex flex-shrink-0 items-center gap-x-2">
         <Link
           href="/"
           onClick={closeMenu}
@@ -68,6 +69,12 @@ export default function MobileNav({
         >
           <Logo />
         </Link>
+        <DecemberImage
+          src="/images/santa-sleigh.png"
+          width={440}
+          height={144}
+          className="h-8"
+        />
       </div>
       <div className="flex items-center gap-x-2">
         <button
